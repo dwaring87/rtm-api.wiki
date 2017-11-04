@@ -12,6 +12,6 @@ Additional usage information can be found in the [README](https://github.com/dwa
 
 ## Documentation
 
-Full documentation can be found in the **/docs/** directory of this repository or online at [https://github.com/dwaring87/rtm-api/wiki](https://github.com/dwaring87/rtm-api/wiki)
+Full documentation can be found in the **/docs/** directory of this repository or online at [https://dwaring87.github.io/rtm-api/](https://dwaring87.github.io/rtm-api/).
 
 
