@@ -2,7 +2,7 @@
 
 Here you will find additional usage information and examples for using the `rtm-api` module.
 
-- [User Authentication](../User-Authentication/)
+- [User Authentication](./User-Authentication/)
 
 
 ## Usage
