@@ -12,10 +12,10 @@ const API_KEY = "xyz";
 const API_SECRET = "abc";
 
 // Create an API Client with your API credentials and desired permissions
-let client = new RTM.client(API_KEY, API_SECRET, RTM.client.PERM_DELETE);
+let client = new RTM(API_KEY, API_SECRET, RTM.PERM_DELETE);
 
 // Get an AuthURL to give to the user
-RTM.auth.getAuthUrl(client, function(err, url, frob) {
+client.auth.getAuthUrl(function(err, url, frob) {
 
   // Error: could not get AuthURL
   if ( err ) {
@@ -34,7 +34,7 @@ RTM.auth.getAuthUrl(client, function(err, url, frob) {
     process.stdin.pause();
 
     // Get an AuthToken for the user with the authorized frob
-    RTM.auth.getAuthToken(frob, client, function(err, user) {
+    client.auth.getAuthToken(frob, function(err, user) {
       
       // Error: Could not get AuthToken
       if ( err ) {
@@ -46,7 +46,7 @@ RTM.auth.getAuthUrl(client, function(err, url, frob) {
       console.log(user);
 
       // Optionally verify the AuthToken
-      RTM.auth.verifyAuthToken(user.authToken, client, function(verified) {
+      client.auth.verifyAuthToken(user.authToken, function(verified) {
         console.log("VERIFIED: " + verified);
         process.exit(0);
       });
