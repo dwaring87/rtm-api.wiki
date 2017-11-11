@@ -56,3 +56,24 @@ user.get('rtm.settings.getList', function(resp) {
 
 });
 ```
+
+### Get User Tasks
+
+This example makes an API request to the `rtm.tasks.getList` method.  It filters the tasks by list and priority by setting the parameters to a specific `list_id` and a priority of `1`.
+
+
+```javascript
+const RTM = require('rtm-api');
+
+// Get API credentials from the RTM website
+const API_KEY = "xyz";
+const API_SECRET = "abc";
+
+// Create an API Client with your API credentials and desired permissions
+let client = new RTM(API_KEY, API_SECRET, RTM.PERM_DELETE);
+
+// Get an RTMUser via the API Auth Process
+let user = ...
+
+
+```
