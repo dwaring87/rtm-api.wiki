@@ -75,5 +75,24 @@ let client = new RTM(API_KEY, API_SECRET, RTM.PERM_DELETE);
 // Get an RTMUser via the API Auth Process
 let user = ...
 
+// Set the parameters
+let params = {
+  list_id: "43060865",
+  filter: "priority: 1"
+};
 
+// Make the API Request
+user.get('rtm.tasks.getList', params, function(resp) {
+
+  // Handle API Error
+  if ( !resp.isOk ) {
+    console.error(resp.toString());
+    process.exit(1);
+  }
+
+  // Handle the Response
+  console.log(resp.tasks.list);
+  process.exit(0);
+
+});
 ```
