@@ -6,6 +6,8 @@ For these examples, you must already have an instance of `RTMUser` created (see 
 
 The `RTMUser` instance has a `get()` function which can be used to make user-authenticated requests to the RTM API Server.  This means the User's Auth Token will be automatically added as an `auth_token` parameter to the request and the request will automatically be signed.  Any other user-related parameters (such as a timeline) will have to be added manually.
 
+### Request Arguments
+
 The arguments to the `RTMUser#get()` function include:
 
   - **method**: _required_ This is the RTM API method name.  See the [RTM API Methods](https://www.rememberthemilk.com/services/api/methods.rtm) website for details on the API methods available.
