@@ -1,0 +1,56 @@
+## General API Request Example
+
+The following examples show how to make any general request to the RTM API server.  See the [Helper Functions Examples](./Helper-Functions-Examples) for examples using the List and Task Helper functions.
+
+For these examples, you must already have an instance of `RTMUser` created (see the [User Authentication Example](./User-Authentication) on how to obtain an `RTMUser` via the API authentication process).
+
+The `RTMUser` instance has a `get()` function which can be used to make user-authenticated requests to the RTM API Server.  This means the User's Auth Token will be automatically added as an `auth_token` parameter to the request and the request will automatically be signed.  Any other user-related parameters (such as a timeline) will have to be added manually.
+
+The arguments to the `RTMUser#get()` function include:
+
+  - **method**: _required_ This is the RTM API method name.  See the [RTM API Methods](https://www.rememberthemilk.com/services/api/methods.rtm) website for details on the API methods available.
+
+  - **params**: _optional_ This is an object containing any parameters that should be sent to the RTM API method.  The Client's API Key and the User's Auth Token are automatically added as parameters.  Any other required or optional parameters should be added to this object as key/value pairs.  For example, if the parameters abc=foo and xyz=bar should be sent then `params` will take the form of:
+```
+{
+  abc: "foo",
+  xyz: "bar"
+}
+```
+
+  - **callback**: _required_ The callback function accepts one parameter: an `RTMResponse` which will be either of the class `RTMSuccess` or `RTMError`.
+
+
+### Get User Settings
+
+This example makes an API Request to the `rtm.settings.getList` method.  It requires authentication and takes no parameters.
+
+```javascript
+const RTM = require('rtm-api');
+
+// Get API credentials from the RTM website
+const API_KEY = "xyz";
+const API_SECRET = "abc";
+
+// Create an API Client with your API credentials and desired permissions
+let client = new RTM(API_KEY, API_SECRET, RTM.PERM_DELETE);
+
+// Get an RTMUser via the API Auth Process
+let user = ...
+
+// Make the API Request
+user.get('rtm.settings.getList', function(resp) {
+
+  // Handle API Error
+  if ( !resp.isOk ) {
+    console.error(resp.toString());
+    process.exit(1);
+  }
+
+  // Handle the Response
+  console.log("Timezone: " + resp.settings.timezone);
+  console.log("Language: " + resp.settings.language);
+  process.exit(0);
+
+});
+```
