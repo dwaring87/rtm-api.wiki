@@ -2,7 +2,7 @@
 
 See the project's [README](https://github.com/dwaring87/rtm-api#user-authentication) for general information on the User Authentication process.
 
-The following example generates an `AuthURL` to be given to the User.  The User will authenticate themselves on the RTM website and grant access to the API application.  Once the User has granted access, an `AuthToken` will be requested which will be used in future API calls.
+The following example generates an Auth URL to be given to the User.  The User will authenticate themselves on the RTM website and grant access to the API application.  Once the User has granted access, an Auth Token will be requested and if successful an `RTMUser` will be returned, which includes the User's information and an Auth Token.  The `RTMUser` can then be used to make user-authenticated API requests.
 
 ```javascript
 const RTM = require('rtm-api');
@@ -14,10 +14,10 @@ const API_SECRET = "abc";
 // Create an API Client with your API credentials and desired permissions
 let client = new RTM(API_KEY, API_SECRET, RTM.PERM_DELETE);
 
-// Get an AuthURL to give to the user
+// Get an Auth URL to give to the user
 client.auth.getAuthUrl(function(err, url, frob) {
 
-  // Error: could not get AuthURL
+  // Error: could not get Auth URL
   if ( err ) {
     console.error(err.toString());
     process.exit(1);
@@ -33,10 +33,10 @@ client.auth.getAuthUrl(function(err, url, frob) {
   process.stdin.once('data', function(data) {
     process.stdin.pause();
 
-    // Get an AuthToken for the user with the authorized frob
+    // Get an Auth Token for the user with the authorized frob
     client.auth.getAuthToken(frob, function(err, user) {
       
-      // Error: Could not get AuthToken
+      // Error: Could not get Auth Token
       if ( err ) {
         console.error(err.toString());
         process.exit(1);
@@ -46,13 +46,19 @@ client.auth.getAuthUrl(function(err, url, frob) {
       console.log(user);
 
       // Optionally verify the AuthToken
-      client.auth.verifyAuthToken(user.authToken, function(verified) {
+      client.auth.verifyAuthToken(user.authToken, function(err, verified) {
+        
+        // Error: Could not verify Auth Token
+        if ( err ) {
+          console.error(err.toString());
+          process.exit(1);
+        }
+
         console.log("VERIFIED: " + verified);
         process.exit(0);
-      });
 
+      });
     });
   });
-
 });
 ```
