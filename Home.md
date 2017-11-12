@@ -3,7 +3,7 @@
 Here you will find additional usage information and examples for using the `rtm-api` module.
 
 - [User Authentication](./User-Authentication/)
-- [General Requests & Responses](./General-Request-&-Response-Example)
+- [General Requests & Responses](./General-Request-&-Response)
 
 ## Usage
 
