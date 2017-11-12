@@ -1,6 +1,6 @@
 ## General API Request Example
 
-The following examples show how to make any general request to the RTM API server.  See the [Helper Functions Examples](./Helper-Functions-Examples) for examples using the List and Task Helper functions.
+The following examples show how to make any general request to the RTM API server.  See the [Helper Functions Examples](./Helper-Functions) for examples using the List and Task Helper functions.
 
 For these examples, you must already have an instance of `RTMUser` created (see the [User Authentication Example](./User-Authentication) on how to obtain an `RTMUser` via the API authentication process).
 
