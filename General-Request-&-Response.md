@@ -20,7 +20,7 @@ The arguments to the `RTMUser#get()` function include:
 }
 ```
 
-  - **callback**: _required_ The callback function accepts one parameter: an `RTMResponse` which will be either of the class `RTMSuccess` or `RTMError`.
+  - **callback**: _required_ The callback function accepts two parameters: the first is an `RTMError` instance if the RTM API request returns with a status of `fail`.  The second is an `RTMSuccess` instance if the RTM API request returns with a status of `ok`.  The `RTMSuccess` instance will have all of the properties of the original API response.
 
 
 ### Get User Settings
@@ -41,11 +41,11 @@ let client = new RTM(API_KEY, API_SECRET, RTM.PERM_DELETE);
 let user = ...
 
 // Make the API Request
-user.get('rtm.settings.getList', function(resp) {
+user.get('rtm.settings.getList', function(err, resp) {
 
   // Handle API Error
-  if ( !resp.isOk ) {
-    console.error(resp.toString());
+  if ( err ) {
+    console.error(err.toString());
     process.exit(1);
   }
 
@@ -82,11 +82,11 @@ let params = {
 };
 
 // Make the API Request
-user.get('rtm.tasks.getList', params, function(resp) {
+user.get('rtm.tasks.getList', params, function(err, resp) {
 
   // Handle API Error
-  if ( !resp.isOk ) {
-    console.error(resp.toString());
+  if ( err ) {
+    console.error(err.toString());
     process.exit(1);
   }
 
