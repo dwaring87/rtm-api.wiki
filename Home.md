@@ -4,6 +4,7 @@ Here you will find additional usage information and examples for using the `rtm-
 
 - [User Authentication](./User-Authentication/)
 - [General Requests & Responses](./General-Request-&-Response)
+- [Helper Functions](./Helper-Functions)
 
 ## Usage
 
